@@ -1,0 +1,17 @@
+@model IEnumerable<CetECommerce.Models.Product>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">Ürün Yönetim Paneli (Manuel CRUD)</h4>
+    <a href="/Products/Create" class="btn btn-success btn-sm">+ Yeni Ürün Girişi</a>
+</div>
+<table class="table table-bordered table-striped align-middle small">
+    <thead class="table-dark"><tr><th>Görsel</th><th>Ürün Adı</th><th>Fiyat</th><th>Kategori</th><th>İşlem</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td><img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://placehold.co/50x50?text=Yok" : item.ImageUrl)" style="width:40px;height:40px;object-fit:cover;" class="rounded border"></td>
+            <td class="fw-bold">@item.Name</td><td class="text-success fw-bold">@item.Price.ToString("C2")</td><td>@item.Category?.Name</td>
+            <td><a href="/Products/Edit/@item.Id" class="btn btn-warning btn-sm py-0">Düzenle</a> | <a href="/Products/Delete/@item.Id" class="btn btn-danger btn-sm py-0">Sil</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

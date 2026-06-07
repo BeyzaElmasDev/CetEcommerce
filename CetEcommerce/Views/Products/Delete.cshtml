@@ -1,0 +1,8 @@
+@model CetECommerce.Models.Product
+<div class="card p-4 border-danger bg-light">
+    <h4 class="text-danger fw-bold">Bu ürünü tamamen silmek istediğinize emin misiniz?</h4>
+    <p class="mb-1"><strong>Ürün Adı:</strong> @Model.Name</p><p><strong>Fiyat:</strong> @Model.Price.ToString("C2")</p>
+    <form asp-action="Delete"><input type="hidden" asp-for="Id" />@Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger btn-sm">Evet, Sil</button> <a href="/Products" class="btn btn-secondary btn-sm">Hayır, İptal Et</a>
+    </form>
+</div>

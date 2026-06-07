@@ -1,0 +1,46 @@
+@model CetECommerce.Models.Product
+
+<div class="card p-4 shadow-sm">
+    <div class="row">
+        <div class="col-md-5">
+            <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://placehold.co/600x400?text=Resim+Yok" : Model.ImageUrl)" class="img-fluid rounded border" />
+        </div>
+        <div class="col-md-7">
+            <h2 class="fw-bold">@Model.Name</h2>
+            <h2 class="text-success my-3">@Model.Price.ToString("C2")</h2>
+            <hr />
+            <h4>Yorumlar (@Model.Comments?.Count)</h4>
+            <div class="mb-3" style="max-height:200px; overflow-y:auto;">
+                @if (Model.Comments != null) {
+                    foreach (var comment in Model.Comments) {
+                        <div class="bg-light p-2 my-2 border-start border-3 border-warning small">
+                            <div class="text-warning">
+                                @for (int i = 0; i < comment.Rating; i++) { <span>★</span> }
+                                @for (int i = comment.Rating; i < 5; i++) { <span>☆</span> }
+                            </div>
+                            <p class="mb-0">@comment.Content</p>
+                            <small class="text-muted">@comment.UserEmail</small>
+                        </div>
+                    }
+                }
+            </div>
+            @if (User.Identity?.IsAuthenticated == true) {
+                <form action="/Home/AddComment" method="post" class="bg-light p-3 rounded">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <select name="rating" class="form-select form-select-sm mb-2 w-50" required>
+                        <option value="5">⭐⭐⭐⭐⭐</option>
+                        <option value="4">⭐⭐⭐⭐</option>
+                        <option value="3">⭐⭐⭐</option>
+                        <option value="2">⭐⭐</option>
+                        <option value="1">⭐</option>
+                    </select>
+                    <textarea name="content" class="form-control form-control-sm mb-2" rows="2" placeholder="Yorumunuz..." required></textarea>
+                    <button type="submit" class="btn btn-warning btn-sm fw-bold">Yorum Yap</button>
+                </form>
+            } else {
+                <div class="alert alert-info py-1 small">Yorum yazmak için giriş yapmalısınız.</div>
+            }
+        </div>
+    </div>
+</div>
